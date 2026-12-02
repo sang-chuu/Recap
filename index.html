@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATO 2026 연말결산</title>
 <meta name="description" content="27번의 무대, 18곡, 250번의 연주. ATO의 2026년 공연을 숫자와 차트로 돌아봅니다.">
-<meta name="theme-color" content="#1d2bd1">
+<meta name="theme-color" content="#141414">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ATO 2026 연말결산">
 <meta property="og:description" content="27번의 무대, 18곡, 250번의 연주. ATO의 2026년 공연을 숫자와 차트로 돌아봅니다.">
@@ -18,14 +18,14 @@
 <meta name="twitter:title" content="ATO 2026 연말결산">
 <meta name="twitter:description" content="27번의 무대, 18곡, 250번의 연주. ATO의 2026년 공연을 숫자와 차트로 돌아봅니다.">
 <meta name="twitter:image" content="https://sang-chuu.github.io/Recap/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2bd1'/%3E%3Cpath d='M32 12 12 52h10l4-9h12l4 9h10L32 12zm0 17 3.6 8.5h-7.2L32 29z' fill='%23ffe45c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141414'/%3E%3Cpath d='M32 12 12 52h10l4-9h12l4 9h10L32 12zm0 17 3.6 8.5h-7.2L32 29z' fill='%23e8492f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root {
-  --stage: #1d2bd1; --stage-deep: #1520a3; --white: #ffffff; --soft: #c9cffb; --spot: #ffe45c; --gel: #ff8fc7; --off: rgba(255,255,255,.2);
-  --paper: #fffdf4; --ink: #15171f;
+  --stage: #141414; --stage-deep: #e8492f; --white: #f2e9d5; --soft: #b9af9b; --spot: #e8492f; --light: #2f8fe6; --off: rgba(242,233,213,.16);
+  --paper: #f2e9d5; --ink: #141414;
   --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --hand: "Nanum Pen Script", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
@@ -74,11 +74,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--white); out
 
 /* lights: one dot per show */
 .lights { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
-.lights i { width: 18px; height: 18px; border-radius: 50%; background: var(--spot); }
-.lights i.out { background: transparent; box-shadow: inset 0 0 0 3px var(--gel); }
+.lights i { width: 18px; height: 18px; border-radius: 50%; background: var(--light); }
+.lights i.out { background: transparent; box-shadow: inset 0 0 0 3px var(--spot); }
 .strip { display: flex; gap: 2px; flex: none; }
 .strip i { width: 6px; height: 14px; border-radius: 2px; background: var(--off); }
-.strip i.on { background: var(--spot); }
+.strip i.on { background: var(--light); }
 
 /* attendance board: every song against every show */
 .boardwrap { position: relative; }
@@ -87,14 +87,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--white); out
 .board .dy { font-size: 10px; color: var(--soft); text-align: center; white-space: nowrap; line-height: 1.3; padding-bottom: 3px; font-variant-numeric: tabular-nums; }
 .board .nm { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
 .board .c { height: 18px; border-radius: 3px; background: var(--off); }
-.board .c.on { background: var(--spot); }
+.board .c.on { background: var(--light); }
 .board .tt { font-size: 12px; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
 .tipx { position: absolute; z-index: 3; pointer-events: none; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.45; width: max-content; max-width: 230px; box-shadow: 0 6px 0 -2px var(--stage-deep); }
 .tipx b { display: block; font-weight: 600; }
 
 /* awards: a programme, one line per prize */
 .prizes { border-top: 3px solid var(--white); }
-.prize { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 6px 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.28); }
+.prize { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 6px 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(242,233,213,.26); }
 .prize .title { color: var(--soft); font-size: 14px; }
 .prize .who { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 5vw, 30px); line-height: 1.2; }
 .prize .why { grid-column: 2 / 3; color: var(--soft); font-size: 14px; margin-top: -2px; }
@@ -125,12 +125,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--white); out
 
 /* closing: the setlist taped to the floor */
 .sheet { position: relative; background: var(--paper); color: var(--ink); max-width: 420px; margin: 40px auto 0; padding: 34px 34px 30px; transform: rotate(-1.6deg); box-shadow: 0 18px 0 -6px var(--stage-deep); }
-.sheet::before, .sheet::after { content: ""; position: absolute; top: -14px; width: 92px; height: 30px; background: rgba(21,23,31,.82); }
+.sheet::before, .sheet::after { content: ""; position: absolute; top: -14px; width: 92px; height: 30px; background: rgba(47,143,230,.94); }
 .sheet::before { left: -26px; transform: rotate(-38deg); } .sheet::after { right: -26px; transform: rotate(36deg); }
 .sheet h3 { font: 400 30px var(--hand); margin: 0 0 6px; }
 .sheet ol { margin: 0; padding-left: 1.3em; font: 400 34px/1.28 var(--hand); }
-.sheet p { font: 400 20px var(--hand); margin: 12px 0 0; color: #555a6b; }
-.fine { margin-top: 96px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.28); color: var(--soft); font-size: 13px; }
+.sheet p { font: 400 20px var(--hand); margin: 12px 0 0; color: #6a6253; }
+.fine { margin-top: 96px; padding-top: 18px; border-top: 1px solid rgba(242,233,213,.26); color: var(--soft); font-size: 13px; }
 
 @media (max-width: 600px) {
   .page { padding: 28px 18px 64px; } .part { margin-top: 72px; }
