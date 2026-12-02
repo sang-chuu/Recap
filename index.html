@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATO 2026 연말결산</title>
+<meta name="description" content="27번의 무대, 18곡, 250번의 연주. ATO의 2026년 공연을 숫자와 차트로 돌아봅니다.">
+<meta name="theme-color" content="#1d2bd1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATO 2026 연말결산">
+<meta property="og:description" content="27번의 무대, 18곡, 250번의 연주. ATO의 2026년 공연을 숫자와 차트로 돌아봅니다.">
+<meta property="og:url" content="https://sang-chuu.github.io/Recap/">
+<meta property="og:image" content="https://sang-chuu.github.io/Recap/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ATO 2026 연말결산">
+<meta name="twitter:description" content="27번의 무대, 18곡, 250번의 연주. ATO의 2026년 공연을 숫자와 차트로 돌아봅니다.">
+<meta name="twitter:image" content="https://sang-chuu.github.io/Recap/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2bd1'/%3E%3Cpath d='M32 12 12 52h10l4-9h12l4 9h10L32 12zm0 17 3.6 8.5h-7.2L32 29z' fill='%23ffe45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stage: #1d2bd1; --stage-deep: #1520a3; --white: #ffffff; --soft: #c9cffb; --spot: #ffe45c; --gel: #ff8fc7; --off: rgba(255,255,255,.2);
+  --paper: #fffdf4; --ink: #15171f;
+  --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --hand: "Nanum Pen Script", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--stage); color: var(--white); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.page { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; overflow-x: clip; }
+.part { margin-top: 96px; }
+.part > h2 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 6.4vw, 44px); line-height: 1.18; margin: 0 0 12px; letter-spacing: -0.01em; }
+.part > p.say { margin: 0 0 24px; color: var(--soft); max-width: 34em; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* cover: a gig poster with every date on it */
+.cover h1, .part > h2, .tally p, .race-now, .prize .who, .room i { font-synthesis: none; }
+.cover h1 { font-family: var(--display); font-weight: 800; margin: 0; line-height: .86; letter-spacing: -0.02em; }
+.cover h1 .band { display: block; font-size: clamp(120px, 34vw, 260px); color: var(--spot); margin-left: -0.04em; }
+.cover h1 .what { display: block; font-size: clamp(34px, 8.6vw, 64px); margin-top: 10px; line-height: 1.05; }
+.cover .lede { margin: 22px 0 28px; font-size: 18px; max-width: 30em; }
+.dates { list-style: none; margin: 0; padding: 18px 0 0; border-top: 3px solid var(--white); columns: 3; column-gap: 28px; font-size: 15px; line-height: 1.9; }
+.dates li { display: flex; gap: 10px; break-inside: avoid; white-space: nowrap; }
+.dates .when { width: 3.1em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dates .day { color: var(--soft); width: 1.1em; }
+.dates .where { overflow: hidden; text-overflow: ellipsis; }
+
+/* the year in one sentence */
+.tally p { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 7.4vw, 54px); line-height: 1.25; margin: 0; }
+.tally p .n { font-size: 1.9em; line-height: 1; color: var(--spot); font-variant-numeric: tabular-nums; }
+.tally .rest { font-family: var(--body); font-size: 16px; color: var(--soft); margin-top: 18px; }
+
+/* race */
+.race-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.race-now { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 5vw, 32px); line-height: 1.2; }
+.race-count { color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.race { position: relative; }
+.race-row { position: absolute; left: 0; right: 0; height: 30px; display: flex; align-items: center; gap: 10px; transition: transform .45s ease, opacity .3s; }
+.race-row .name { width: 104px; flex: none; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-row .lane { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.race-row .bar { height: 18px; min-width: 2px; background: var(--spot); border-radius: 0 4px 4px 0; transition: width .45s ease; }
+.race-row .val { font-size: 13px; font-variant-numeric: tabular-nums; }
+.race-row.idle { opacity: .35; }
+.race-ctl { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.race-ctl button { font: 600 15px var(--body); color: var(--ink); background: var(--spot); border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer; min-width: 96px; }
+.race-ctl input[type=range] { flex: 1; accent-color: var(--spot); min-width: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* lights: one dot per show */
+.lights { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
+.lights i { width: 18px; height: 18px; border-radius: 50%; background: var(--spot); }
+.lights i.out { background: transparent; box-shadow: inset 0 0 0 3px var(--gel); }
+.strip { display: flex; gap: 2px; flex: none; }
+.strip i { width: 6px; height: 14px; border-radius: 2px; background: var(--off); }
+.strip i.on { background: var(--spot); }
+
+/* attendance board: every song against every show */
+.boardwrap { position: relative; }
+.board { --name: 114px; --tot: 30px; --brk: 4px; display: grid; grid-template-columns: var(--name) var(--cols) var(--tot); gap: 2px; align-items: center; }
+.board .mo { font-size: 12px; font-weight: 600; text-align: center; white-space: nowrap; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.board .dy { font-size: 10px; color: var(--soft); text-align: center; white-space: nowrap; line-height: 1.3; padding-bottom: 3px; font-variant-numeric: tabular-nums; }
+.board .nm { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+.board .c { height: 18px; border-radius: 3px; background: var(--off); }
+.board .c.on { background: var(--spot); }
+.board .tt { font-size: 12px; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.tipx { position: absolute; z-index: 3; pointer-events: none; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.45; width: max-content; max-width: 230px; box-shadow: 0 6px 0 -2px var(--stage-deep); }
+.tipx b { display: block; font-weight: 600; }
+
+/* awards: a programme, one line per prize */
+.prizes { border-top: 3px solid var(--white); }
+.prize { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 6px 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.28); }
+.prize .title { color: var(--soft); font-size: 14px; }
+.prize .who { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 5vw, 30px); line-height: 1.2; }
+.prize .why { grid-column: 2 / 3; color: var(--soft); font-size: 14px; margin-top: -2px; }
+.prize .strip { grid-column: 3; grid-row: 1 / span 2; }
+
+/* dot stacks */
+.stacks { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.rowsx { display: flex; flex-direction: column; gap: 5px; }
+.rowsx .row { display: flex; align-items: center; gap: 4px; min-height: 16px; }
+.rowsx .row span { width: 1.6em; font-size: 12px; color: var(--soft); flex: none; }
+.rowsx .row i { width: 14px; height: 14px; border-radius: 50%; background: var(--spot); flex: none; }
+.rowsx .row b { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 4px; }
+.rowsx .row.none span { opacity: .6; }
+.stack { display: flex; align-items: flex-end; gap: 4px; }
+.stack .col { flex: 1; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; min-width: 0; }
+.stack .col i { width: 100%; max-width: 22px; aspect-ratio: 1; border-radius: 50%; background: var(--spot); }
+.stack .col span { font-size: 12px; color: var(--soft); margin-top: 6px; order: -1; white-space: nowrap; }
+.stack .col b { font-weight: 400; font-size: 12px; color: var(--soft); order: 99; }
+.stack .col.none span { opacity: .6; }
+.stacks h3 { font: 600 14px var(--body); color: var(--soft); margin: 0 0 14px; }
+
+/* venues */
+.rooms { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 14px; }
+.room { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; text-align: center; }
+.room i { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--white); color: var(--stage); font: 800 20px var(--display); font-style: normal; }
+.room:first-child i { background: var(--spot); color: var(--ink); }
+.room span { max-width: 9em; }
+
+/* closing: the setlist taped to the floor */
+.sheet { position: relative; background: var(--paper); color: var(--ink); max-width: 420px; margin: 40px auto 0; padding: 34px 34px 30px; transform: rotate(-1.6deg); box-shadow: 0 18px 0 -6px var(--stage-deep); }
+.sheet::before, .sheet::after { content: ""; position: absolute; top: -14px; width: 92px; height: 30px; background: rgba(21,23,31,.82); }
+.sheet::before { left: -26px; transform: rotate(-38deg); } .sheet::after { right: -26px; transform: rotate(36deg); }
+.sheet h3 { font: 400 30px var(--hand); margin: 0 0 6px; }
+.sheet ol { margin: 0; padding-left: 1.3em; font: 400 34px/1.28 var(--hand); }
+.sheet p { font: 400 20px var(--hand); margin: 12px 0 0; color: #555a6b; }
+.fine { margin-top: 96px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.28); color: var(--soft); font-size: 13px; }
+
+@media (max-width: 600px) {
+  .page { padding: 28px 18px 64px; } .part { margin-top: 72px; }
+  .dates { columns: 2; column-gap: 18px; font-size: 14px; }
+  .board { --name: 100px; --tot: 0px; --brk: 2px; gap: 1px; } .board .nm { font-size: 13px; padding-right: 4px; } .board .c { height: 16px; border-radius: 2px; } .board .tt, .board .dy, .board .wd { display: none; }
+  .prize { grid-template-columns: 1fr; gap: 2px; } .prize .why, .prize .strip { grid-column: 1; grid-row: auto; } .prize .strip { margin-top: 8px; }
+  .stacks { grid-template-columns: 1fr; gap: 32px; } .stack .col i { max-width: 18px; }
+  .race-row .name { width: 98px; font-size: 13px; }
+  .sheet ol { font-size: 30px; } .sheet { margin-left: 14px; margin-right: 14px; padding: 28px 24px 24px; }
+  .rowsx .row i { width: 12px; height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .race-row, .race-row .bar { transition: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="cover">
+    <h1><span class="band">ATO</span><span class="what">2026 연말결산</span></h1>
+    <p class="lede" id="lede"></p>
+    <ol class="dates" id="dates" aria-label="올해 공연 날짜와 공연장"></ol>
+  </header>
+
+  <section class="part tally" aria-label="올해 숫자">
+    <p id="tally"></p>
+    <div class="rest" id="tally-rest"></div>
+  </section>
+
+  <section class="part">
+    <h2>곡들의 1년 레이스</h2>
+    <p class="say">공연이 한 번 끝날 때마다 곡별 누적 횟수가 올라갑니다. 재생을 누르거나 막대를 끌어 보세요.</p>
+    <div class="race-head"><div class="race-now" id="race-now"></div><div class="race-count" id="race-count"></div></div>
+    <div class="race" id="race" role="img" aria-label="곡별 누적 연주 횟수 막대"></div>
+    <div class="race-ctl">
+      <button type="button" id="race-btn">재생</button>
+      <input type="range" id="race-range" min="0" step="1" value="0" aria-label="공연 순서">
+    </div>
+  </section>
+
+  <section class="part">
+    <h2 id="best-h"></h2>
+    <p class="say" id="best-p"></p>
+    <div class="lights" id="best-lights" role="img"></div>
+  </section>
+
+  <section class="part">
+    <h2 id="board-h"></h2>
+    <p class="say">가로 한 칸이 공연 한 번이고 달마다 묶었습니다. 불이 켜진 칸이 그날 연주한 곡입니다. 칸을 가리키거나 누르면 날짜와 공연장이 나옵니다.</p>
+    <div class="boardwrap"><div class="board" id="board" role="img"></div><div class="tipx" id="board-tip" hidden><b></b><span></span></div></div>
+  </section>
+
+  <section class="part">
+    <h2>그 밖의 수상자들</h2>
+    <p class="say">곡 옆의 띠는 위 출석부에서 그 곡의 줄만 떼어 온 것입니다.</p>
+    <div class="prizes" id="prizes"></div>
+  </section>
+
+  <section class="part">
+    <h2 id="cal-h"></h2>
+    <p class="say" id="cal-p"></p>
+    <div class="stacks">
+      <div><h3>월별 공연</h3><div class="stack" id="by-month" role="img"></div></div>
+      <div><h3>요일별 공연</h3><div class="rowsx" id="by-day" role="img"></div></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2 id="room-h"></h2>
+    <p class="say" id="room-p"></p>
+    <div class="rooms" id="rooms"></div>
+  </section>
+
+  <section class="part">
+    <h2>올해를 한 장으로 줄이면 이 셋리스트</h2>
+    <p class="say" id="sheet-p"></p>
+    <div class="sheet"><h3>ATO 2026</h3><ol id="sheet"></ol><p id="sheet-note"></p></div>
+  </section>
+
+  <p class="fine" id="fine"></p>
+</main>
+<script id="data" type="application/json">{"shows":[{"d":"2026-01-09","v":"제비다방","s":["Orbit","Beyond","문","Dream","신기루","하얀밤","어깨","Oh yeah","Bring out","돌멩이","사랑혁명","아비달","선인장","Go round","낮술"],"vc":14,"sec":3129,"vid":[[["Orbit","Beyond"]],[["Go round","Orbit"]]]},{"d":"2026-01-10","v":"Club FF","s":["Oh yeah","Beyond","문","신기루","선인장","사랑혁명","Go round","Orbit","아비달"],"vc":8,"sec":1697,"vid":[[["Go round","Orbit"]]]},{"d":"2026-01-16","v":"클럽 프리버드","s":["Beyond","문","Bring out","돌멩이","사랑혁명","선인장","Go round","Orbit","아비달"],"vc":8,"sec":1752,"vid":[[["Go round","Orbit"]]]},{"d":"2026-02-13","v":"클럽 프리버드","s":["Oh yeah","Beyond","신기루","선인장","어깨","Go round","아비달","사랑혁명"],"vc":8,"sec":1672,"vid":[]},{"d":"2026-02-28","v":"문래 HUKEZ","s":["Beyond","Bring out","신기루","Dream","사랑혁명","선인장","Orbit","아비달"],"vc":7,"sec":1548,"vid":[[["Beyond","Bring out"]]]},{"d":"2026-03-22","v":"클럽 프리버드","s":["Bring out","문","돌멩이","어깨","신기루","사랑혁명","Go round","Orbit","아비달"],"vc":8,"sec":1826,"vid":[[["Go round","Orbit"]]]},{"d":"2026-03-27","v":"Club FF","s":["문","Dream","돌멩이","신기루","사랑혁명","선인장","Go round","Orbit","아비달"],"vc":8,"sec":1754,"vid":[[["Go round","Orbit"]]]},{"d":"2026-03-29","v":"엔젤리즘","s":["문","어깨","하얀밤","신기루","선인장","Go round","아비달","사랑혁명","돌멩이"],"vc":9,"sec":2043,"vid":[]},{"d":"2026-04-11","v":"클럽 샤프","s":["Go round","Orbit","아비달","Oh yeah","문","Dream","신기루","사랑혁명","돌멩이"],"vc":8,"sec":1716,"vid":[[["Go round","Orbit"]]]},{"d":"2026-04-19","v":"얼라이브홀","s":["문","선인장","Oh yeah","사랑혁명","Go round","Orbit","아비달"],"vc":5,"sec":1374,"vid":[[["선인장","Oh yeah","사랑혁명"]],[["Go round","Orbit"]]]},{"d":"2026-05-01","v":"클럽 프리버드","s":["Beyond","문","Go round","낮술","어깨","돌멩이","Bring out","아비달","사랑혁명"],"vc":9,"sec":1901,"vid":[]},{"d":"2026-05-15","v":"NC문화재단","s":["Orbit","Beyond","문","낮술","Dream","신기루","어깨","하얀밤","기억","Oh yeah","Bring out","거울","돌멩이","사랑혁명","선인장","아비달","Go round"],"vc":0,"sec":0,"vid":[]},{"d":"2026-05-23","v":"Club FF","s":["Oh yeah","거울","사랑혁명","문","돌멩이","아비달","Go round","Orbit"],"vc":7,"sec":1688,"vid":[[["Intro","Oh yeah"]],[["Go round","Orbit"]]]},{"d":"2026-06-12","v":"언플러그드 홍대","s":["Beyond","문","낮술","돌멩이","어깨","Bring out","아비달","Go round"],"vc":8,"sec":1714,"vid":[]},{"d":"2026-06-13","v":"클럽 프리버드","s":["신기루","Dream","사랑혁명","선인장","Oh yeah","아비달","Go round","돌멩이"],"vc":7,"sec":1792,"vid":[[["선인장","Oh yeah"]]]},{"d":"2026-06-26","v":"사꽃","s":["문","신기루","Oh yeah","거울","사랑혁명","아비달","Go round","Orbit","돌멩이"],"vc":7,"sec":1729,"vid":[[["신기루","Oh yeah"]],[["Go round","Orbit"]]]},{"d":"2026-07-31","v":"클럽 프리버드","s":["Oh yeah","문","Bring out","거울","사랑혁명","아비달","Go round","Orbit"],"vc":7,"sec":1546,"vid":[[["Go round","Orbit"]]]},{"d":"2026-08-21","v":"클럽 프리버드","s":["어깨","Go round","선인장","Oh yeah","돌멩이","하얀밤","사랑혁명","문"],"vc":8,"sec":1683,"vid":[]},{"d":"2026-09-11","v":"제비다방","s":["돌멩이","Beyond","문","Dream","신기루","하얀밤","거울","선인장","어깨","Bring out","기억","Oh yeah","사랑혁명","아비달","Go round","Orbit"],"vc":14,"sec":3337,"vid":[[["기억","Oh yeah"]],[["Go round","Orbit"]]]},{"d":"2026-09-16","v":"아지토홀","s":["Beyond","Bring out","문","신기루","돌멩이","어깨","기억","사랑혁명","아비달","Go round","Orbit"],"vc":10,"sec":2313,"vid":[[["Go round","Orbit"]]]},{"d":"2026-09-18","v":"클럽 프리버드","s":["아비달","Oh yeah","신기루","선인장","기억","낮술","돌멩이","사랑혁명","Go round","Orbit"],"vc":8,"sec":2133,"vid":[[["아비달","Oh yeah"]],[["Go round","Orbit"]]]},{"d":"2026-10-02","v":"Club FF","s":["낮술","Dream","기억","Summer Waves","Bring out","사랑혁명","Go round","아비달","Oh yeah"],"vc":8,"sec":2178,"vid":[[["기억","Summer Waves"]]]},{"d":"2026-10-11","v":"클럽 프리버드","s":["기억","Summer Waves","Bring out","Oh yeah","신기루","선인장","돌멩이","Go round","Orbit"],"vc":7,"sec":1913,"vid":[[["Summer Waves","Bring out"]],[["Go round","Orbit"]]]},{"d":"2026-10-15","v":"언플러그드 라운지","s":["하얀밤","어깨","기억","Summer Waves","사랑혁명","돌멩이","Go round","Orbit"],"vc":7,"sec":2057,"vid":[[["기억","Summer Waves"]],[["Go round","Orbit"]]]},{"d":"2026-10-23","v":"우무지","s":["문","선인장","신기루","기억","Summer Waves","어깨","아비달","거울","돌멩이","Go round","Orbit"],"vc":9,"sec":2382,"vid":[[["기억","Summer Waves"]],[["Go round","Orbit"]]]},{"d":"2026-11-20","v":"언플러그드 홍대","s":["Oh yeah","돌멩이","Bring out","Summer Waves","사랑혁명","아비달","Go round","Orbit"],"vc":7,"sec":1644,"vid":[[["Go round","Orbit"]]]},{"d":"2026-11-21","v":"창원","s":["Go round"],"vc":0,"sec":0,"vid":[]}],"unreleased":["Oh yeah","기억","거울","Summer Waves"]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var SHOWS = D.shows.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  var N = SHOWS.length, WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  var md = function (iso) { return Number(iso.slice(5, 7)) + '/' + Number(iso.slice(8, 10)); };
+  var utc = function (iso) { return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)); };
+  var dow = function (iso) { return new Date(utc(iso)).getUTCDay(); };
+  var josa = function (word, a, b) { var c = word.charCodeAt(word.length - 1); var has = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 > 0 : /[lmnr]$/i.test(word); return word + (has ? a : b); };
+
+  // per-song record
+  var map = {};
+  SHOWS.forEach(function (show, i) {
+    show.s.forEach(function (name) {
+      var s = map[name] || (map[name] = {name: name, on: SHOWS.map(function () { return false; }), total: 0, first: i, last: i});
+      s.on[i] = true; s.total += 1; s.last = i;
+    });
+  });
+  var songs = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.total - a.total || a.first - b.first; });
+  songs.forEach(function (s) {
+    var run = 0, best = 0, bestEnd = 0, gap = 0, bestGap = 0, back = -1;
+    s.on.forEach(function (on, i) {
+      if (on) { run += 1; if (run > best) { best = run; bestEnd = i; } if (gap > bestGap && i > s.first) { bestGap = gap; back = i; } gap = 0; }
+      else { run = 0; gap += 1; }
+    });
+    s.streak = best; s.streakFrom = bestEnd - best + 1; s.streakTo = bestEnd; s.away = bestGap; s.back = back; s.resting = N - 1 - s.last;
+    s.sinceDebut = N - s.first; s.rate = s.total / s.sinceDebut;
+  });
+  var strip = function (s) { var w = el('div', 'strip'); w.setAttribute('role', 'img'); w.setAttribute('aria-label', N + '회 공연 중 ' + s.total + '회 연주'); s.on.forEach(function (on) { w.append(el('i', on ? 'on' : '')); }); return w; };
+  var plays = songs.reduce(function (a, s) { return a + s.total; }, 0);
+
+  // cover
+  var first = SHOWS[0], last = SHOWS[N - 1];
+  $('lede').textContent = md(first.d) + ' ' + first.v + '에서 시작해 ' + md(last.d) + ' ' + last.v + '까지, 올해 무대에 선 날을 전부 적었습니다.';
+  SHOWS.forEach(function (s) {
+    var li = el('li'); li.append(el('span', 'when', md(s.d)), el('span', 'day', WEEK[dow(s.d)]), el('span', 'where', s.v)); $('dates').append(li);
+  });
+
+  // tally
+  var venues = {}; SHOWS.forEach(function (s) { venues[s.v] = (venues[s.v] || 0) + 1; });
+  var rooms = Object.keys(venues).map(function (k) { return {name: k, n: venues[k]}; }).sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); });
+  var line = function (n, unit, tail) { var f = document.createDocumentFragment(); f.append(el('span', 'n', String(n)), document.createTextNode(unit + ' ' + tail), el('br')); return f; };
+  $('tally').append(line(N, '번', '무대에 올라'), line(songs.length, '곡을', ''), line(plays, '번', '연주했다'));
+  var vids = SHOWS.reduce(function (a, s) { return a + s.vc; }, 0), secs = SHOWS.reduce(function (a, s) { return a + s.sec; }, 0);
+  $('tally-rest').textContent = '공연장은 ' + rooms.length + '곳. 그 사이 찍힌 영상이 ' + vids + '개, 이어 붙이면 ' + (Math.round(secs / 360) / 10) + '시간입니다.';
+
+  // race
+  var rowH = 30, race = $('race'), maxTotal = songs[0].total;
+  var order0 = songs.slice().sort(function (a, b) { return a.first - b.first || b.total - a.total; });
+  var frames = [order0.map(function (s) { return {s: s, c: 0}; })];
+  for (var k = 1; k <= N; k++) {
+    var prev = frames[k - 1], rank = {}; prev.forEach(function (r, i) { rank[r.s.name] = i; });
+    frames.push(prev.map(function (r) { return {s: r.s, c: r.c + (r.s.on[k - 1] ? 1 : 0)}; }).sort(function (a, b) { return b.c - a.c || rank[a.s.name] - rank[b.s.name]; }));
+  }
+  race.style.height = songs.length * rowH + 'px';
+  var rows = {};
+  songs.forEach(function (s) {
+    var r = el('div', 'race-row'), lane = el('div', 'lane'), bar = el('div', 'bar'), val = el('span', 'val');
+    lane.append(bar, val); r.append(el('div', 'name', s.name), lane); race.append(r); rows[s.name] = {r: r, bar: bar, val: val};
+  });
+  var range = $('race-range'), btn = $('race-btn'), at = 0, timer = null;
+  range.max = N;
+  function draw(k) {
+    at = k; range.value = k;
+    frames[k].forEach(function (f, i) {
+      var o = rows[f.s.name];
+      o.r.style.transform = 'translateY(' + i * rowH + 'px)';
+      o.r.classList.toggle('idle', f.c === 0);
+      o.bar.style.width = (f.c / maxTotal * 86) + '%';
+      o.val.textContent = f.c ? f.c : '';
+    });
+    $('race-now').textContent = k ? md(SHOWS[k - 1].d) + ' ' + SHOWS[k - 1].v : '출발선';
+    $('race-count').textContent = k + ' / ' + N;
+    btn.textContent = timer ? '멈춤' : k >= N ? '다시 보기' : '재생';
+  }
+  function stop() { clearInterval(timer); timer = null; draw(at); }
+  function play() {
+    if (at >= N) draw(0);
+    timer = setInterval(function () { if (at >= N) { stop(); return; } draw(at + 1); }, 520);
+    draw(at);
+  }
+  btn.addEventListener('click', function () { timer ? stop() : play(); });
+  range.addEventListener('input', function () { if (timer) { clearInterval(timer); timer = null; } draw(Number(range.value)); });
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  draw(still ? N : 0);
+  if (!still && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { seen.disconnect(); if (!timer && at === 0) play(); } }, {threshold: 0.6});
+    seen.observe(race);
+  }
+
+  // song of the year
+  var top = songs[0], missed = SHOWS.filter(function (s, i) { return !top.on[i]; });
+  $('best-h').textContent = '올해의 곡은 ' + top.name;
+  $('best-p').textContent = N + '번 가운데 ' + top.total + '번 연주했습니다. ' + (missed.length === 0 ? '한 번도 빠지지 않은 개근입니다.'
+    : missed.length === 1 ? '빠진 날은 ' + md(missed[0].d) + ' ' + missed[0].v + ' 하루뿐입니다.'
+    : '빠진 날은 ' + missed.map(function (s) { return md(s.d); }).join(', ') + '입니다.');
+  $('best-lights').setAttribute('aria-label', top.name + ': ' + N + '회 공연 중 ' + top.total + '회 연주');
+  top.on.forEach(function (on) { $('best-lights').append(el('i', on ? '' : 'out')); });
+
+  // attendance board
+  (function () {
+    var board = $('board'), tip = $('board-tip'), wrap = board.parentNode;
+    var colOf = [], cols = [], groups = [], col = 2;
+    SHOWS.forEach(function (s, i) {
+      var fresh = !i || s.d.slice(0, 7) !== SHOWS[i - 1].d.slice(0, 7);
+      if (i && fresh) { cols.push('var(--brk)'); col += 1; }
+      if (fresh) groups.push({m: +s.d.slice(5, 7), from: col, to: col}); else groups[groups.length - 1].to = col;
+      cols.push('minmax(0, 1fr)'); colOf.push(col); col += 1;
+    });
+    board.style.setProperty('--cols', cols.join(' '));
+    board.setAttribute('aria-label', songs.length + '곡이 ' + N + '회 공연 각각에서 연주됐는지 보여 주는 출석부');
+    $('board-h').textContent = songs.length + '곡의 출석부';
+    var place = function (node, row, from, to) { node.style.gridRow = row; node.style.gridColumn = to ? from + ' / ' + (to + 1) : String(from); board.append(node); return node; };
+    groups.forEach(function (g) { var n = el('div', 'mo', String(g.m)); n.append(el('span', 'wd', '월')); place(n, 1, g.from, g.to); });
+    SHOWS.forEach(function (s, i) { place(el('div', 'dy', String(+s.d.slice(8, 10))), 2, colOf[i]); });
+    songs.forEach(function (song, r) {
+      place(el('div', 'nm', song.name), r + 3, 1);
+      SHOWS.forEach(function (s, i) { var c = place(el('div', song.on[i] ? 'c on' : 'c'), r + 3, colOf[i]); c._song = song; c._i = i; });
+      place(el('div', 'tt', String(song.total)), r + 3, col);
+    });
+    function show(c) {
+      var s = SHOWS[c._i], song = c._song, on = song.on[c._i], medley = '';
+      if (on) s.vid.forEach(function (v) { if (v[0].length > 1 && v[0].indexOf(song.name) >= 0) medley = v[0].join(' + '); });
+      tip.children[0].textContent = md(s.d) + ' (' + WEEK[dow(s.d)] + ') ' + s.v;
+      tip.children[1].textContent = on ? (medley ? medley + ' 메들리로 연주' : song.name + ' 연주') : song.name + ' 쉬는 날';
+      tip.hidden = false;
+      var box = wrap.getBoundingClientRect(), r = c.getBoundingClientRect();
+      var x = r.left - box.left + r.width / 2 - tip.offsetWidth / 2, y = r.bottom - box.top + 6;
+      x = Math.max(0, Math.min(x, box.width - tip.offsetWidth));
+      if (r.bottom + tip.offsetHeight + 12 > window.innerHeight) y = r.top - box.top - tip.offsetHeight - 6;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    }
+    board.addEventListener('pointerover', function (e) { var c = e.target.closest ? e.target.closest('.c') : null; if (c) show(c); else tip.hidden = true; });
+    board.addEventListener('pointerleave', function () { tip.hidden = true; });
+  })();
+
+  // prizes
+  var pick = function (list, score) { return list.slice().sort(function (a, b) { return score(b) - score(a) || b.total - a.total; })[0]; };
+  var late = songs.filter(function (s) { return s.first > 0; });
+  var prizes = [];
+  var streak = pick(songs, function (s) { return s.streak; });
+  prizes.push(['연속 출석상', streak, SHOWS[streak.streakFrom] ? md(SHOWS[streak.streakFrom].d) + '부터 ' + md(SHOWS[streak.streakTo].d) + '까지 ' + streak.streak + '회 공연 연속으로 나왔습니다.' : '']);
+  if (late.length) {
+    var rookie = pick(late, function (s) { return s.total; });
+    prizes.push(['신인상', rookie, md(SHOWS[rookie.first].d) + '에 처음 등장해 벌써 ' + rookie.total + '번 연주했습니다.']);
+    var baby = pick(late, function (s) { return s.first; });
+    if (baby !== rookie) prizes.push(['무서운 막내상', baby, md(SHOWS[baby.first].d) + '에 가장 늦게 합류하고도 이후 ' + baby.sinceDebut + '회 공연 중 ' + baby.total + '회에 나왔습니다.']);
+  }
+  var unrel = songs.filter(function (s) { return D.unreleased.indexOf(s.name) >= 0; });
+  if (unrel.length) { var u = pick(unrel, function (s) { return s.total; }); prizes.push(['미발매 인기상', u, '아직 미발매곡 표기가 붙어 있는데 ' + u.total + '번이나 연주했습니다.']); }
+  var back = pick(songs, function (s) { return s.away; });
+  if (back.away > 1) prizes.push(['컴백상', back, back.away + '회 공연을 쉬다가 ' + md(SHOWS[back.back].d) + '에 돌아왔습니다.']);
+  var rest = pick(songs, function (s) { return s.resting; });
+  if (rest.resting > 1) prizes.push(['장기 휴가상', rest, md(SHOWS[rest.last].d) + ' 이후 ' + rest.resting + '회 공연째 소식이 없습니다.']);
+  var pairs = {};
+  SHOWS.forEach(function (s) { s.vid.forEach(function (v) { if (v[0].length > 1) { var key = v[0].join(' + '); pairs[key] = (pairs[key] || 0) + 1; } }); });
+  var duo = Object.keys(pairs).sort(function (a, b) { return pairs[b] - pairs[a]; })[0];
+  prizes.forEach(function (p) {
+    var row = el('div', 'prize'); row.append(el('div', 'title', p[0]), el('div', 'who', p[1].name), strip(p[1]), el('div', 'why', p[2])); $('prizes').append(row);
+  });
+  if (duo) {
+    var row = el('div', 'prize'), names = duo.split(' + '), both = el('div', 'strip'); both.setAttribute('role', 'img'); both.setAttribute('aria-label', '두 곡이 함께 연주된 공연');
+    SHOWS.forEach(function (s, i) { both.append(el('i', names.every(function (n) { return map[n] && map[n].on[i]; }) ? 'on' : '')); });
+    row.append(el('div', 'title', '단짝상'), el('div', 'who', duo), both, el('div', 'why', '한 영상에 이어서 담긴 메들리가 ' + pairs[duo] + '개로 가장 많습니다.')); $('prizes').append(row);
+  }
+
+  // calendar
+  var months = [], days = WEEK.map(function () { return 0; });
+  var m0 = +first.d.slice(5, 7), m1 = +last.d.slice(5, 7);
+  for (var m = m0; m <= m1; m++) months.push(SHOWS.filter(function (s) { return +s.d.slice(5, 7) === m; }).length);
+  SHOWS.forEach(function (s) { days[dow(s.d)] += 1; });
+  var busy = months.indexOf(Math.max.apply(null, months)), favDay = days.indexOf(Math.max.apply(null, days));
+  var gap = 0, gapAt = 1;
+  for (var i = 1; i < N; i++) { var g = Math.round((utc(SHOWS[i].d) - utc(SHOWS[i - 1].d)) / 864e5); if (g > gap) { gap = g; gapAt = i; } }
+  $('cal-h').textContent = N + '번 중 ' + days[favDay] + '번이 ' + WEEK[favDay] + '요일';
+  $('cal-p').textContent = '가장 바빴던 달은 ' + (busy + m0) + '월(' + months[busy] + '회)이고, 가장 길게 쉰 건 ' + md(SHOWS[gapAt - 1].d) + '부터 ' + md(SHOWS[gapAt].d) + '까지 ' + gap + '일입니다. 점 하나가 공연 한 번입니다.';
+  var stack = function (host, counts, label, aria) {
+    host.setAttribute('aria-label', aria);
+    counts.forEach(function (n, i) { var c = el('div', 'col' + (n ? '' : ' none')); c.append(el('span', '', label(i))); for (var j = 0; j < n; j++) c.append(el('i')); if (n) c.append(el('b', '', String(n))); host.append(c); });
+  };
+  stack($('by-month'), months, function (i) { return (i + m0) + '월'; }, '월별 공연 수: ' + months.map(function (n, i) { return (i + m0) + '월 ' + n + '회'; }).join(', '));
+  var monFirst = [1, 2, 3, 4, 5, 6, 0];
+  $('by-day').setAttribute('aria-label', '요일별 공연 수: ' + monFirst.map(function (d) { return WEEK[d] + ' ' + days[d] + '회'; }).join(', '));
+  monFirst.forEach(function (d) { var r = el('div', 'row' + (days[d] ? '' : ' none')); r.append(el('span', '', WEEK[d])); for (var j = 0; j < days[d]; j++) r.append(el('i')); if (days[d]) r.append(el('b', '', String(days[d]))); $('by-day').append(r); });
+
+  // venues
+  $('room-h').textContent = '홈그라운드는 ' + rooms[0].name;
+  $('room-p').textContent = N + '번 중 ' + rooms[0].n + '번을 여기서 했습니다. 원 크기가 공연 횟수입니다.';
+  rooms.forEach(function (r) { var d = 38 + 30 * Math.sqrt(r.n); var box = el('div', 'room'), c = el('i', '', String(r.n)); c.style.width = c.style.height = d + 'px'; box.append(c, el('span', '', r.name)); $('rooms').append(box); });
+
+  // closing setlist: as many songs as a typical night, most-played first
+  var sizes = SHOWS.map(function (s) { return s.s.length; }).sort(function (a, b) { return a - b; });
+  var typical = sizes[Math.floor(sizes.length / 2)];
+  $('sheet-p').textContent = '공연 한 번에 보통 ' + typical + '곡을 했습니다. 가장 자주 꺼낸 ' + typical + '곡만 골라 적으면 이렇습니다.';
+  songs.slice(0, typical).forEach(function (s) { $('sheet').append(el('li', '', s.name)); });
+  var longest = SHOWS.slice().sort(function (a, b) { return b.s.length - a.s.length; })[0];
+  $('sheet-note').textContent = '제일 길었던 밤은 ' + md(longest.d) + ' ' + longest.v + ', ' + longest.s.length + '곡';
+
+  $('fine').textContent = '유튜브 재생목록 ‘26MMdd ATO’의 영상 제목과 직접 입력한 공연 셋리스트로 집계했습니다. 한 공연에서 같은 곡은 한 번으로 세고, 메들리는 곡별로 나눴습니다.';
+})();
+</script>
+</body>
+</html>
